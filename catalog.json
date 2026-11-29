@@ -9146,5 +9146,43 @@
                  ],
         "brand":  "Ibanez",
         "desc":  "Wes Iceman 27\" is a complete 7-string guitar CAD model developed with reference to the Wes Hauch Ibanez Iceman, 27-inch scale. The package includes F3D + STEP + STL files (with a no-bridge STL version) for CAD review, CNC/CAM preparation and fabrication planning. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting."
+    },
+    {
+        "id":  "ESP_KAMIKAZE_FULL",
+        "slug":  "esp-kamikaze-full",
+        "name":  "Esepé Kamikaze Complete Guitar",
+        "cat":  "guitars",
+        "price":  70,
+        "formats":  [
+                        "f3d",
+                        "step",
+                        "stl"
+                    ],
+        "images":  {
+                "wood_front":  "images/esp-kamikaze-full/wood_front.jpg",
+                "wood_back":  "images/esp-kamikaze-full/wood_back.jpg",
+                "wood_caballera":  "images/esp-kamikaze-full/wood_caballera.jpg",
+                "front":  "images/esp-kamikaze-full/front.jpg",
+                "back":  "images/esp-kamikaze-full/back.jpg",
+                "caballera":  "images/esp-kamikaze-full/caballera.jpg"
+                   },
+        "main":  "wood_front",
+        "desc":  "Kamikaze Complete Guitar is a complete guitar CAD model (body, neck and headstock) developed with reference to ESP Kamikaze by George Lynch. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "tags":  [
+                "Kamikaze Complete Guitar",
+                "ESP Kamikaze by George Lynch",
+                "electric guitar",
+                "guitar CAD",
+                "CAD",
+                "CNC",
+                "CAM",
+                "Fusion 360",
+                "F3D",
+                "STEP",
+                "STL",
+                "3D model",
+                "lutherie"
+                 ],
+        "brand":  "ESP Kamikaze by George Lynch"
     }
 ]
