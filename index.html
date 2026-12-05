@@ -356,7 +356,7 @@ try{var _g=new URLSearchParams(location.search).get('g');if(_g)window.track('fro
 (function(){
 const CFG = window.SHOP_CONFIG || {};
 const $ = id => document.getElementById(id);
-const VIEW_LABEL = {front:'Front',back:'Back',caballera:'Left-handed',iso:'Isometric',persp_a:'Perspective A',persp_b:'Perspective B'};
+const VIEW_LABEL = {history:'Timeline / history',parameters:'Parameters',front:'Front',back:'Back',caballera:'Left-handed',iso:'Isometric',persp_a:'Perspective A',persp_b:'Perspective B'};
 const viewLabel = v => VIEW_LABEL[v] || (/^real/.test(v) ? 'Real build ' + v.slice(4) : /^sim/.test(v) ? 'CAM simulation' : v);
 const CATS = [['all','All'],['guitars','Guitars'],['bodies','Bodies'],['basses','Basses'],['cam','With CAM']];
 const KIND = {guitars:'Full guitar',bodies:'Body',basses:'Bass',cam:'With CAM'};

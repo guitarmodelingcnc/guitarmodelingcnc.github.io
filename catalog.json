@@ -9184,5 +9184,46 @@
                 "lutherie"
                  ],
         "brand":  "ESP Kamikaze by George Lynch"
+    },
+    {
+        "id": "STRATOCASTER_Body_Vintage_1962_Parametric",
+        "slug": "stratocaster-body-vintage-1962-parametric",
+        "name": "Fenderson Stratocaster Body Vintage 1962 – Parametric (Full History)",
+        "cat": "bodies",
+        "price": 60,
+        "formats": [
+            "f3d"
+        ],
+        "images": {
+            "wood_caballera": "images/stratocaster-body-vintage-1962-parametric/wood_caballera.jpg",
+            "history": "images/stratocaster-body-vintage-1962-parametric/history.jpg",
+            "parameters": "images/stratocaster-body-vintage-1962-parametric/parameters.jpg",
+            "wood_front": "images/stratocaster-body-vintage-1962-parametric/wood_front.jpg",
+            "wood_back": "images/stratocaster-body-vintage-1962-parametric/wood_back.jpg",
+            "front": "images/stratocaster-body-vintage-1962-parametric/front.jpg",
+            "back": "images/stratocaster-body-vintage-1962-parametric/back.jpg",
+            "caballera": "images/stratocaster-body-vintage-1962-parametric/caballera.jpg",
+            "persp_b": "images/stratocaster-body-vintage-1962-parametric/persp_b.jpg"
+        },
+        "main": "wood_caballera",
+        "desc": "Stratocaster Body Vintage 1962 – Parametric is a body-only guitar CAD model developed with reference to the Fender Stratocaster 1962 body, delivered as a native Fusion 360 file with the FULL modeling history (timeline) and named user parameters. Every feature is editable: continuous fitted-spline outline, body extrusion, arm contour and belly cut, variable-radius edge fillets that follow one continuous contour, neck pocket, pickup and control routes, rear tremolo cavity and block slot, bridge, neck-screw, strap-button, wire and claw-screw holes. Change thickness (Espesor), edge radius (R_canto), arm-contour radii, neck-pocket, pickup, channel and cavity depths in the Parameters dialog and the whole body rebuilds. Package: Fusion 360 (.f3d) only, with history. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "tags": [
+            "STRATOCASTER Body Vintage 1962",
+            "Fender",
+            "parametric",
+            "full history",
+            "timeline",
+            "editable parameters",
+            "guitar body",
+            "body CAD",
+            "CAD",
+            "CNC",
+            "CAM",
+            "Fusion 360",
+            "F3D",
+            "3D model",
+            "lutherie"
+        ],
+        "brand": "Fender"
     }
 ]
