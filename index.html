@@ -129,6 +129,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-f
 #paypal-btn{margin-top:10px;min-height:48px}
 .note{padding:10px 12px;border:1px solid var(--gold-dim);background:#1d1a12;font-size:.9rem}
 .err{color:var(--err);font-size:.9rem}
+.coupon{display:flex;gap:8px;margin:4px 0}
+.coupon input{flex:1;min-width:0;padding:8px 10px;background:#111;border:1px solid var(--border);color:var(--white);font:inherit;text-transform:uppercase}
+.coupon button{padding:8px 14px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-weight:600}
+.coupon .linkb{padding:0;border:0;background:none;color:var(--gold);text-decoration:underline;font-weight:400}
 /* delivery */
 .done{padding:28px 24px}
 .done h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2.2rem;color:var(--ok)}
@@ -385,9 +389,14 @@ function totals(){
   const base = singles.reduce((a,i) => a + byId[i].price, 0) + (pack ? PACK.price : 0);
   const total = (pack ? PACK.price : 0) + (rest.length ? priceOf(rest) : 0);
   const dups = pack ? singles.filter(i => PACK.models.includes(i)).length : 0;
-  return {pack, singles, base, total, save: base - total, dups};
+  const models = new Set([...(pack ? PACK.models : []), ...singles]).size;
+  const off = coupon && models >= coupon.min ? Math.round(total * coupon.pct) / 100 : 0;
+  return {pack, singles, base, total: total - off, sub: total, off, models, save: base - total, dups};
 }
-const money = n => 'USD ' + n.toFixed(0);
+// ---- codigo de descuento (lo valida y lo cobra el servidor) ----
+let coupon = null;  // {code, pct, min}
+let couponMsg = '';
+const money = n => 'USD ' + (Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2));
 const save = () => { try { localStorage.setItem('gm_cart', JSON.stringify(cart)); } catch(e){} };
 const mainV = m => m.main || 'front';
 const thumb = m => img(m,mainV(m)).replace('.jpg','_t.jpg');
@@ -447,12 +456,30 @@ function drawLines(){
   let h = '';
   if (cart.length){
     if (t.save>0) h += `<div class="row"><span>Subtotal</span><span>${money(t.base)}</span></div><div class="row save"><span>Bundle discount</span><span>- ${money(t.save)}</span></div>`;
+    if (t.off>0) h += `<div class="row save"><span>Code ${esc(coupon.code)} (-${coupon.pct}%)</span><span>- ${money(t.off)}</span></div>`;
+    h += coupon
+      ? `<div class="coupon"><span class="hint">${t.off>0 ? '' : `Code ${esc(coupon.code)} needs ${coupon.min} or more models in the cart. `}<button type="button" class="linkb" id="cpRm">Remove code</button></span></div>`
+      : `<div class="coupon"><input type="text" id="cpIn" placeholder="Discount code" autocomplete="off" spellcheck="false" maxlength="32"><button type="button" id="cpGo">Apply</button></div>`;
+    if (couponMsg) h += `<p class="err" id="cpMsg">${esc(couponMsg)}</p>`;
     h += `<div class="row tot"><span>Total</span><span>${money(t.total)}</span></div><div id="paypal-btn"></div><div id="payMsg"></div>`;
     if (!CFG.PAYPAL_CLIENT_ID || !CFG.API_BASE) h += `<div class="note">Checkout is not connected yet. Message us on Facebook to order.</div>`;
   }
   $('sum').innerHTML = h;
+  if ($('cpGo')) { $('cpGo').onclick = applyCoupon; $('cpIn').onkeydown = e => { if (e.key === 'Enter') applyCoupon(); }; }
+  if ($('cpRm')) $('cpRm').onclick = () => { coupon = null; couponMsg = ''; drawLines(); };
   if (cart.length) mountPayPal();
 }
+const COUPON_ERR = {coupon_invalid:'That code is not valid.', coupon_used:'That code was already used.',
+  coupon_expired:'That code has expired.', coupon_min_models:'This code needs 2 or more models in the cart.'};
+async function applyCoupon(){
+  const code = ($('cpIn').value || '').trim().toUpperCase(); if (!code) return;
+  $('cpGo').disabled = true;
+  try { const r = await api('/coupon', {code, items: cart}); coupon = {code: r.code, pct: r.pct, min: r.min_models}; couponMsg = ''; track('coupon/ok','Discount code applied'); }
+  catch(e){ couponMsg = COUPON_ERR[e.message] || ('Could not check the code (' + e.message + ').'); }
+  drawLines();
+}
+// El codigo viaja solo si aplica a este carrito; el servidor vuelve a validarlo y fija el monto.
+const couponFor = () => { const t = totals(); return t.off > 0 ? coupon.code : undefined; };
 
 // ---- PayPal ----
 let sdkP = null, rendered = false;
@@ -473,24 +500,24 @@ async function mountPayPal(){
   const el = $('paypal-btn'); if (!el) return;
   paypal.Buttons({
     style:{layout:'vertical',color:'gold',shape:'rect',label:'pay'},
-    createOrder: () => { track('checkout-start','Checkout started'); return api('/create-order',{items:cart}).then(o => o.id); },
+    createOrder: () => { track('checkout-start','Checkout started'); return api('/create-order',{items:cart, coupon:couponFor()}).then(o => o.id); },
     onApprove: async d => {
-      try { const items = cart.slice(); const r = await api('/capture-order',{orderId:d.orderID, items}); saveOrder(d.orderID, items); track('purchase','Purchase completed'); delivered(r); cart = []; save(); update(); }
+      try { const items = cart.slice(), cp = couponFor(); const r = await api('/capture-order',{orderId:d.orderID, items, coupon:cp}); saveOrder(d.orderID, items, cp); track('purchase','Purchase completed'); delivered(r); cart = []; coupon = null; couponMsg = ''; save(); update(); }
       catch(e){ $('payMsg').innerHTML = `<p class="err">Payment received but we could not prepare your files (${esc(e.message)}). Do not pay again. Message us on Facebook with this order ID: ${esc(d.orderID)}</p>`; }
     },
     onError: () => { const m = $('payMsg'); if (m) m.innerHTML = '<p class="err">PayPal reported an error. You were not charged. Try again.</p>'; }
   }).render('#paypal-btn');
 }
 function getOrders(){ try { return JSON.parse(localStorage.getItem('gm_orders') || '[]'); } catch(e){ return []; } }
-function saveOrder(orderId, items){
-  try { const o = getOrders().filter(x => x.orderId !== orderId); o.unshift({orderId, items, t: Date.now()}); localStorage.setItem('gm_orders', JSON.stringify(o.slice(0,10))); } catch(e){}
+function saveOrder(orderId, items, cp){
+  try { const o = getOrders().filter(x => x.orderId !== orderId); o.unshift({orderId, items, coupon: cp, t: Date.now()}); localStorage.setItem('gm_orders', JSON.stringify(o.slice(0,10))); } catch(e){}
   showDlBtn();
 }
 function showDlBtn(){ $('dlBtn').hidden = !getOrders().length; }
 async function reopenDownloads(){
   const o = getOrders()[0]; if (!o) return;
   const b = $('dlBtn'); b.disabled = true; const old = b.textContent; b.textContent = 'Loading…';
-  try { delivered(await api('/capture-order', {orderId:o.orderId, items:o.items})); }
+  try { delivered(await api('/capture-order', {orderId:o.orderId, items:o.items, coupon:o.coupon})); }
   catch(e){ alert('Could not reload your downloads (' + e.message + '). Message us on Facebook with order ID ' + o.orderId + '.'); }
   b.disabled = false; b.textContent = old;
 }
