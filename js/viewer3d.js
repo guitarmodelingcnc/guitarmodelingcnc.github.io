@@ -41,11 +41,14 @@ export async function open3D(wrap, url, onClose) {
     const gltf = await new GLTFLoader().loadAsync(url);
     if (!alive) return;
     const model = gltf.scene;
+    const aniso = r.capabilities.getMaxAnisotropy();
     model.traverse(o => {
       if (!o.isMesh) return;
-      const old = o.material, opts = { roughness: old.map ? 0.55 : Math.max(old.roughness ?? 0.55, 0.35), metalness: old.map ? 0 : (old.metalness ?? 0.05) };
-      if (old.map) opts.map = old.map; else opts.color = old.color.clone();
-      opts.envMapIntensity = 0.4; o.material = new THREE.MeshStandardMaterial(opts);
+      const old = o.material, nm = old.name;
+      const glossy = !old.map ? (old.roughness ?? 0.5) < 0.3 && !(old.metalness > 0.5) : (old.roughness ?? 0.5) <= 0.35 || nm === 'top' || nm === 'purple' || nm === 'redflame';
+      const opts = { roughness: old.roughness ?? 0.5, metalness: old.metalness ?? 0, clearcoat: glossy ? 1 : 0, clearcoatRoughness: 0.06, envMapIntensity: old.metalness > 0.5 ? 1.2 : 0.8 };
+      if (old.map) { old.map.anisotropy = aniso; old.map.wrapS = old.map.wrapT = THREE.RepeatWrapping; opts.map = old.map; opts.color = old.color.clone(); } else opts.color = old.color.clone();
+      o.material = new THREE.MeshPhysicalMaterial(opts);
     });
     const bb0 = new THREE.Box3().setFromObject(model); model.position.copy(bb0.getCenter(new THREE.Vector3())).multiplyScalar(-1);
     const holder = new THREE.Group(); holder.add(model); scene.add(holder);
