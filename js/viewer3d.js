@@ -1,0 +1,57 @@
+// Visor 3D de muestra para las paginas de modelo. Se carga SOLO al tocar "View in 3D".
+// Usa three.js (importmap en la pagina) y una malla simplificada de muestra (showcase/*.glb).
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+export async function open3D(wrap, url, onClose) {
+  const box = document.createElement('div'); box.className = 'v3box';
+  const msg = document.createElement('div'); msg.className = 'v3msg'; msg.textContent = 'Loading 3D…';
+  const close = document.createElement('button'); close.className = 'v3close'; close.type = 'button'; close.textContent = 'Back to photo';
+  box.append(msg, close); wrap.appendChild(box);
+  let alive = true, raf = 0, r, ro, ctl;
+  const stop = () => {
+    alive = false; cancelAnimationFrame(raf); try { ro && ro.disconnect(); ctl && ctl.dispose(); r && r.dispose(); } catch (e) {}
+    box.remove(); onClose && onClose();
+  };
+  close.onclick = stop;
+  try {
+    r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 0.9;
+    box.insertBefore(r.domElement, box.firstChild);
+    const scene = new THREE.Scene();
+    const pm = new THREE.PMREMGenerator(r); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+    const key = new THREE.DirectionalLight(0xfff1dc, 1.6); key.position.set(-500, 700, 900); scene.add(key);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.2));
+    const cam = new THREE.PerspectiveCamera(28, 1, 1, 100000);
+    ctl = new OrbitControls(cam, r.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.enablePan = false; ctl.rotateSpeed = 0.8;
+    const gltf = await new GLTFLoader().loadAsync(url);
+    if (!alive) return;
+    const model = gltf.scene;
+    model.traverse(o => {
+      if (!o.isMesh) return;
+      const old = o.material, opts = { roughness: old.map ? 0.55 : Math.max(old.roughness ?? 0.55, 0.35), metalness: old.map ? 0 : (old.metalness ?? 0.05) };
+      if (old.map) opts.map = old.map; else opts.color = old.color.clone();
+      opts.envMapIntensity = 0.4; o.material = new THREE.MeshStandardMaterial(opts);
+    });
+    const bb0 = new THREE.Box3().setFromObject(model); model.position.copy(bb0.getCenter(new THREE.Vector3())).multiplyScalar(-1);
+    const holder = new THREE.Group(); holder.add(model); scene.add(holder);
+    const fit = () => {
+      const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+      r.setSize(w, h, false); cam.aspect = w / h;
+      const s = new THREE.Box3().setFromObject(holder).getSize(new THREE.Vector3());
+      const vf = THREE.MathUtils.degToRad(cam.fov), hf = 2 * Math.atan(Math.tan(vf / 2) * cam.aspect);
+      const d = Math.max((s.y / 2) / Math.tan(vf / 2), (s.x / 2) / Math.tan(hf / 2)) * 1.18 + s.z / 2;
+      cam.position.set(d * 0.15, d * 0.12, d * 0.97); cam.near = d / 50; cam.far = d * 12; cam.updateProjectionMatrix();
+      ctl.target.set(0, 0, 0); ctl.minDistance = d * 0.25; ctl.maxDistance = d * 1.8; ctl.update();
+    };
+    fit(); ro = new ResizeObserver(fit); ro.observe(box);
+    msg.remove();
+    const loop = () => { if (!alive) return; ctl.update(); r.render(scene, cam); raf = requestAnimationFrame(loop); };
+    loop();
+  } catch (e) {
+    msg.textContent = '3D preview not available on this device';
+  }
+}

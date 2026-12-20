@@ -29,15 +29,22 @@ h2{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;font-size:1.7rem;l
 .rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px 18px;list-style:none}
 footer{border-top:1px solid var(--border);margin-top:44px;padding:22px 0 40px;color:var(--muted);font-size:.85rem}
 @media(max-width:720px){.hero{grid-template-columns:1fr}}
+.vwrap{position:relative;background:#fff;border:1px solid var(--border)}.vwrap img.main{border:0}
+.v3btn{position:absolute;right:10px;bottom:10px;background:var(--gold);color:#111;border:0;font:600 1rem Barlow,system-ui,sans-serif;padding:11px 20px;cursor:pointer;letter-spacing:.03em;box-shadow:0 2px 10px rgba(0,0,0,.35)}.v3btn:hover{background:var(--amber)}
+.v3box{position:absolute;inset:0;background:#fff;touch-action:none;cursor:grab}.v3box canvas{width:100%;height:100%;display:block}
+.v3msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#555;font-size:1rem}
+.v3close{position:absolute;right:10px;top:10px;background:#111;color:var(--gold);border:1px solid var(--gold);font:600 .9rem Barlow,system-ui,sans-serif;padding:8px 14px;cursor:pointer}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "Charvello San Dimas", "sku": "san_dimas", "description": "San Dimas is a body-only guitar CAD model developed with reference to Charvel San Dimas — san dimas. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.", "image": ["https://guitarmodelingcnc.github.io/images/san-dimas/front.jpg", "https://guitarmodelingcnc.github.io/images/san-dimas/back.jpg", "https://guitarmodelingcnc.github.io/images/san-dimas/iso.jpg", "https://guitarmodelingcnc.github.io/images/san-dimas/caballera.jpg", "https://guitarmodelingcnc.github.io/images/san-dimas/persp_b.jpg"], "category": "3D models for CNC luthiers", "brand": {"@type": "Brand", "name": "Guitar Modeling for CNC"}, "offers": {"@type": "Offer", "url": "https://guitarmodelingcnc.github.io/modelos/san-dimas/", "priceCurrency": "USD", "price": "40", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Guitar Modeling for CNC", "item": "https://guitarmodelingcnc.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Charvello San Dimas", "item": "https://guitarmodelingcnc.github.io/modelos/san-dimas/"}]}</script>
+<script data-goatcounter="https://guitarmodeling.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
 <header><div class="wrap"><a class="logo" href="/">Guitar Modeling for CNC</a><nav><a href="/#catalog">All models</a><a href="https://www.facebook.com/GUITARMODELINGFORCNC" rel="noopener">Facebook</a></nav></div></header>
 <main class="wrap">
 <p class="crumbs"><a href="/">Home</a> › <a href="/#catalog">Body models</a> › Charvello San Dimas</p>
 <h1>Charvello San Dimas</h1>
-<div class="hero"><img class="main" src="/images/san-dimas/front.jpg" alt="Charvello San Dimas – front view" width="1500" height="1000">
+<div class="hero"><div class="vwrap"><img class="main" src="/images/san-dimas/front.jpg" alt="Charvello San Dimas – front view" width="1500" height="1000"><button class="v3btn" type="button" data-glb="/showcase/san-dimas.glb" data-slug="san-dimas">View in 3D</button></div>
 <div class="box"><div class="price">USD 40</div>
 <p>Body model for CNC machining. Instant download after checkout.</p>
 <a class="buy" href="/?m=san_dimas">Buy this model</a>
@@ -49,4 +56,5 @@ footer{border-top:1px solid var(--border);margin-top:44px;padding:22px 0 40px;co
 <h2>More models</h2><ul class="rel"><li><a href="/modelos/540pii-2-0/">Ibañes 540pii</a></li><li><a href="/modelos/540pii-2-rg/">Ibañes 540pii RG</a></li><li><a href="/modelos/540pii-3-0-hh-y-hs/">Ibañes 540pii HH Y HS</a></li><li><a href="/modelos/boden/">Strandbørg Nørd Headless Body</a></li><li><a href="/modelos/brown-jazztwist/">JAZZ TWIST</a></li><li><a href="/modelos/custon-jazzwaster/">Fenderson Jazzwaster</a></li><li><a href="/modelos/dk-24-body/">Charvello DK 24 Body</a></li><li><a href="/modelos/esp-kamizake/">Esepé Kamizake</a></li></ul>
 </main>
 <footer><div class="wrap">Models are original digital files made for CNC machining. Brand and model names are used only to describe the guitar style and belong to their owners. <a href="/">Back to the shop</a>.</div></footer>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.v3btn');if(!b)return;var w=b.parentNode;b.style.display='none';try{goatcounter.count({path:'viewer3d/'+b.dataset.slug,title:'3D viewer: '+b.dataset.slug,event:true})}catch(x){}import('/js/viewer3d.js').then(function(m){m.open3D(w,b.dataset.glb,function(){b.style.display=''})}).catch(function(){b.style.display=''})});</script>
 </body></html>

@@ -5134,52 +5134,6 @@
         "brand":  "Custom design"
     },
     {
-        "id":  "MIKRO",
-        "slug":  "mikro",
-        "name":  "Ibañes MIKRO",
-        "cat":  "guitars",
-        "price":  5,
-        "formats":  [
-                        "f3d",
-                        "step",
-                        "stl"
-                    ],
-        "images":  {
-                       "wood_front":  "images/mikro/wood_front.jpg",
-                       "wood_back":  "images/mikro/wood_back.jpg",
-                       "wood_caballera":  "images/mikro/wood_caballera.jpg",
-                       "front":  "images/mikro/front.jpg",
-                       "back":  "images/mikro/back.jpg",
-                       "caballera":  "images/mikro/caballera.jpg",
-                       "iso":  "images/mikro/iso.jpg",
-                       "persp_b":  "images/mikro/persp_b.jpg",
-                       "real1":  "images/mikro/real1.jpg",
-                       "real2":  "images/mikro/real2.jpg",
-                       "real3":  "images/mikro/real3.jpg",
-                       "real4":  "images/mikro/real4.jpg",
-                       "real5":  "images/mikro/real5.jpg",
-                       "real6":  "images/mikro/real6.jpg"
-                   },
-        "main":  "wood_front",
-        "desc":  "MIKRO is a complete guitar CAD model developed with reference to Ibanez Mikro — MIKRO. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
-        "tags":  [
-                     "MIKRO",
-                     "Ibanez Mikro",
-                     "electric guitar",
-                     "guitar CAD",
-                     "CAD",
-                     "CNC",
-                     "CAM",
-                     "Fusion 360",
-                     "F3D",
-                     "STEP",
-                     "STL",
-                     "3D model",
-                     "lutherie"
-                 ],
-        "brand":  "Ibanez Mikro"
-    },
-    {
         "id":  "Mini_Eddie",
         "slug":  "mini-eddie",
         "name":  "Mini Eddie",
