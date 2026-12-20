@@ -5,11 +5,22 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
+let styled = false;
+function style() {
+  if (styled) return; styled = true;
+  const s = document.createElement('style');
+  s.textContent = '.v3close{z-index:5}.v3note{position:absolute;left:0;right:0;top:0;z-index:4;background:rgba(20,20,20,.88);color:#f0d98a;font:400 .85rem/1.35 Barlow,system-ui,sans-serif;padding:7px 96px 7px 12px;pointer-events:none}@media(max-width:560px){.v3note{font-size:.72rem;padding:6px 8px;top:44px;text-align:center}}';
+  document.head.appendChild(s);
+}
+
 export async function open3D(wrap, url, onClose) {
+  style();
   const box = document.createElement('div'); box.className = 'v3box';
+  const note = document.createElement('div'); note.className = 'v3note';
+  note.textContent = 'Simplified sample preview, not the real model. The files you download are fully detailed.';
   const msg = document.createElement('div'); msg.className = 'v3msg'; msg.textContent = 'Loading 3D…';
   const close = document.createElement('button'); close.className = 'v3close'; close.type = 'button'; close.textContent = 'Back to photo';
-  box.append(msg, close); wrap.appendChild(box);
+  box.append(msg, note, close); wrap.appendChild(box);
   let alive = true, raf = 0, r, ro, ctl;
   const stop = () => {
     alive = false; cancelAnimationFrame(raf); try { ro && ro.disconnect(); ctl && ctl.dispose(); r && r.dispose(); } catch (e) {}

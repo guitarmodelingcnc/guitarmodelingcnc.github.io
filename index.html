@@ -91,6 +91,10 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-f
 .mimg{background:#fff;padding:12px}
 .vp{position:relative;overflow:hidden;height:min(74vh,760px);background:#fff;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .v3{position:relative;height:min(74vh,760px);background:#fff;display:none;cursor:grab}.v3.on{display:block}.v3 canvas{display:block;width:100%;height:100%;touch-action:none}.v3 .vh{display:block;position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#777;font-size:.78rem;pointer-events:none}.v3 .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#777;font-size:.9rem;pointer-events:none}.thumbs .b3{display:flex;align-items:center;justify-content:center;background:#161616;color:var(--gold);font-weight:700;letter-spacing:.06em;font-size:.95rem}
+.v3btn2{display:none;position:absolute;left:12px;top:12px;z-index:6;background:var(--gold);color:#111;border:0;font:700 1rem Barlow,system-ui,sans-serif;padding:12px 20px;cursor:pointer;letter-spacing:.03em;box-shadow:0 2px 12px rgba(0,0,0,.45)}.v3btn2:hover{background:#e8b84b}.v3btn2.on{display:block}
+.v3 .sn{position:absolute;left:0;right:0;top:0;z-index:5;background:rgba(20,20,20,.88);color:#f0d98a;font-size:.82rem;line-height:1.35;padding:7px 12px;text-align:center;pointer-events:none}
+.v3 .bk{position:absolute;right:10px;top:46px;z-index:6;background:#111;color:var(--gold);border:1px solid var(--gold);font:600 .85rem Barlow,system-ui,sans-serif;padding:7px 12px;cursor:pointer}
+@media(max-width:720px){.v3btn2{left:8px;top:8px;padding:10px 14px;font-size:.92rem}.v3 .sn{font-size:.74rem}}
 .tagl{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.tagl span{font-size:.72rem;color:var(--muted);border:1px solid var(--border);padding:3px 8px}
 .allm{margin-top:40px}.allm h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.6rem;letter-spacing:.04em;color:var(--gold);margin-bottom:6px}.allm h3{font-size:.95rem;color:var(--muted);margin:16px 0 6px;font-weight:600}.allm ul{list-style:none;columns:3 240px;column-gap:20px;font-size:.85rem}.allm a{color:var(--muted);text-decoration:none}.allm a:hover{color:var(--gold)}
 .vp.drag{cursor:grabbing}
@@ -348,8 +352,8 @@ try{var _g=new URLSearchParams(location.search).get('g');if(_g)window.track('fro
     <div class="mimg"><button class="nav prev" id="mPrev" aria-label="Previous model">&#8249;</button><button class="nav next" id="mNext" aria-label="Next model">&#8250;</button><div class="vp" id="vp"><div class="vz" id="vz"><img id="mBig" alt=""></div>
       <div class="vc"><button id="zIn" aria-label="Zoom in">+</button><button id="zOut" aria-label="Zoom out">&minus;</button><button id="zReset" aria-label="Reset view">&#8634;</button><button id="zFull" aria-label="Full screen">&#9974;</button></div>
       <button class="vn pv" id="pPrev" aria-label="Previous photo">&#8249;</button><button class="vn nx" id="pNext" aria-label="Next photo">&#8250;</button><div class="vcount" id="pCount"></div>
-      <div class="vh">Scroll or pinch to zoom, drag to move, double-click to zoom in</div></div><div class="v3" id="v3"><div class="ld" id="v3ld">Loading 3D…</div><div class="vh">Drag to rotate · scroll or pinch to zoom · right-drag to move</div></div>
-    <div class="thumbs" id="mThumbs"></div></div>
+      <div class="vh">Scroll or pinch to zoom, drag to move, double-click to zoom in</div></div><div class="v3" id="v3"><div class="sn">Simplified sample preview, not the real model. The files you download are fully detailed.</div><button class="bk" id="v3bk" type="button">Back to photos</button><div class="ld" id="v3ld">Loading 3D…</div><div class="vh">Drag to rotate · scroll or pinch to zoom · right-drag to move</div></div>
+    <button class="v3btn2" id="v3btn2" type="button">View in 3D (sample)</button><div class="thumbs" id="mThumbs"></div></div>
     <div class="minfo"><div class="pos" id="mPos"></div><h2 id="mName"></h2><div class="fmts" id="mFmts"></div><p id="mDesc"></p><div class="tagl" id="mTags"></div>
       <div class="price" id="mPrice"></div><button class="add" id="mAdd"></button></div>
   </div>
@@ -560,6 +564,7 @@ function openModel(id){
   showImg(img(m,v0), m.name, m.fix && m.fix[v0]);
   $('mThumbs').innerHTML = views.map(v => `<button data-view="${m.images[v]}" data-t="${(m.fix&&m.fix[v])||''}" aria-label="${viewLabel(v)}" ${v===v0?'aria-current="true"':''}><img src="${m.images[v]}"${tf(m,v)} alt="${viewLabel(v)}"></button>`).join('');
   if (m.preview) $('mThumbs').insertAdjacentHTML('beforeend', `<button class="b3" data-glb="${m.preview}" aria-label="3D preview">3D</button>`);
+  { const b = $('v3btn2'); b.classList.toggle('on', !!m.preview); b.dataset.glb = m.preview || ''; if (m.preview) track('model3d-offered/'+id,'3D offered: '+m.name); }
   const n = CUR.indexOf(id); $('mPos').textContent = n >= 0 ? `${n+1} of ${CUR.length}` : '';
   setMAdd(id); open('modal');
 }
@@ -578,9 +583,10 @@ function openPack(){
 }
 // ---- visor 3D (three.js, carga bajo demanda) ----
 let T3 = null;
-function stop3D(){ $('v3').classList.remove('on'); vp.style.display=''; if (T3){ T3.stop(); T3=null; } }
+function stop3D(){ $('v3').classList.remove('on'); { const b=$('v3btn2'), m=byId[$('modal').dataset.id]; if (b) b.classList.toggle('on', !!(m && m.preview)); } vp.style.display=''; if (T3){ T3.stop(); T3=null; } }
 async function show3D(url){
-  stop3D(); vp.classList.remove('full'); vp.style.display='none'; const box=$('v3'); box.classList.add('on'); const ld=$('v3ld'); ld.style.display='flex'; ld.textContent='Loading 3D…';
+  { const b=$('v3btn2'); if (b) b.classList.remove('on'); }
+  stop3D(); { const b2=$('v3btn2'); if (b2) b2.classList.remove('on'); } vp.classList.remove('full'); vp.style.display='none'; const box=$('v3'); box.classList.add('on'); const ld=$('v3ld'); ld.style.display='flex'; ld.textContent='Loading 3D…';
   try {
     const THREE = await import('three');
     const {OrbitControls} = await import('three/addons/controls/OrbitControls.js');
@@ -610,7 +616,9 @@ function closeAll(keep){ if (vp.classList.contains('full')) vp.classList.remove(
 
 // ---- eventos ----
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-add],[data-open],[data-rm],[data-view],[data-glb]'); if (!t) return;
+  const t = e.target.closest('[data-add],[data-open],[data-rm],[data-view],[data-glb],#v3bk'); if (!t) return;
+  if (t.id === 'v3bk') { stop3D(); const f = document.querySelector('#mThumbs button[data-view]'); if (f) f.click(); return; }
+  if (t.id === 'v3btn2') { track('model3d/'+$('modal').dataset.id,'3D viewer (modal): '+$('modal').dataset.id); }
   if (t.dataset.glb) { show3D(t.dataset.glb); document.querySelectorAll('#mThumbs button').forEach(b => b.removeAttribute('aria-current')); t.setAttribute('aria-current','true'); }
   else if (t.dataset.add) toggle(t.dataset.add);
   else if (t.dataset.open) openModel(t.dataset.open);

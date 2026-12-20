@@ -809,6 +809,7 @@
     {
         "id":  "CHARVEL_DK24_ROUNDED",
         "slug":  "charvel-dk24-rounded",
+        "preview":  "showcase/charvel-dk24-rounded.glb",
         "name":  "Charvello DK24 Rounded",
         "cat":  "guitars",
         "price":  60,
@@ -1618,6 +1619,7 @@
     {
         "id":  "ESP_HORIZONT_6_Strings",
         "slug":  "esp-horizont-6-strings",
+        "preview":  "showcase/esp-horizont-6-strings.glb",
         "name":  "Esepé Horizont 6 Strings",
         "cat":  "guitars",
         "price":  60,
@@ -4818,6 +4820,7 @@
     {
         "id":  "Majesty_bass_Sin_historia",
         "slug":  "majesty-bass-sin-historia",
+        "preview":  "showcase/majesty-bass.glb",
         "name":  "Músico Man Majesty Bass",
         "cat":  "guitars",
         "price":  80,
@@ -5863,6 +5866,7 @@
     {
         "id":  "PIA__7__V2",
         "slug":  "pia-7-v2",
+        "preview":  "showcase/pia-7.glb",
         "name":  "Ibañes PIA 7",
         "cat":  "guitars",
         "price":  60,
@@ -6138,6 +6142,7 @@
     {
         "id":  "PRS_24",
         "slug":  "prs-24",
+        "preview":  "showcase/prs-24.glb",
         "name":  "Perrés 24",
         "cat":  "bodies",
         "price":  40,
@@ -6179,6 +6184,7 @@
     {
         "id":  "PRS_SC",
         "slug":  "prs-sc",
+        "preview":  "showcase/prs-sc.glb",
         "name":  "Perrés SC",
         "cat":  "guitars",
         "price":  60,
@@ -6576,6 +6582,7 @@
     {
         "id":  "Robin_meddley",
         "slug":  "robin-meddley",
+        "preview":  "showcase/robin-meddley.glb",
         "name":  "Robín Hood Meddley",
         "cat":  "guitars",
         "price":  60,
@@ -6616,6 +6623,7 @@
     {
         "id":  "san_dimas",
         "slug":  "san-dimas",
+        "preview":  "showcase/san-dimas.glb",
         "name":  "Charvello San Dimas",
         "cat":  "bodies",
         "price":  40,
@@ -7049,6 +7057,7 @@
     {
         "id":  "Suhr_Modern_Flato_top_REVERSED",
         "slug":  "suhr-modern-flato-top-reversed",
+        "preview":  "showcase/suhr-modern-flato-top-reversed.glb",
         "name":  "Súrr Modern Flato Top Reversed",
         "cat":  "guitars",
         "price":  60,
@@ -7490,6 +7499,7 @@
     {
         "id":  "TELECASTERS",
         "slug":  "telecasters",
+        "preview":  "showcase/telecasters.glb",
         "name":  "Fenderson Telecasters",
         "cat":  "bodies",
         "price":  40,
