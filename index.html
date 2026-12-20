@@ -44,11 +44,15 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,10,10,.92);backdrop-f
 .hero h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(2.6rem,8vw,5.2rem);line-height:.95;letter-spacing:.02em}
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{max-width:620px;margin-top:16px;color:#cfc9c0;font-size:1.05rem}
-.free{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:22px;padding:16px 20px;border:1px solid var(--gold);background:linear-gradient(90deg,rgba(200,168,75,.16),rgba(200,168,75,.04));max-width:760px}
-.free .ft{flex:1 1 320px;min-width:0}.free .ft b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:1.7rem;letter-spacing:.04em;color:var(--gold);line-height:1.1}
-.free .ft span{display:block;margin-top:4px;color:#cfc9c0;font-size:.95rem}
-.free a.fb{flex:0 0 auto;background:var(--gold);color:#111;font-weight:700;font-size:1.05rem;padding:14px 28px;text-decoration:none;text-align:center;letter-spacing:.03em}.free a.fb:hover{background:#e8b84b}
-@media(max-width:560px){.free a.fb{width:100%}}
+.free{display:flex;flex-wrap:wrap;margin-top:22px;border:2px solid #e0262b;background:linear-gradient(90deg,rgba(224,38,43,.16),rgba(200,168,75,.05));max-width:820px;overflow:hidden;box-shadow:0 0 0 1px rgba(224,38,43,.25),0 6px 24px rgba(224,38,43,.18)}
+.free .fi{position:relative;flex:0 0 300px;min-height:200px;overflow:hidden;background:#000}
+.free .fi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.free .rb{position:absolute;top:26px;left:-58px;width:210px;transform:rotate(-38deg);background:#e0262b;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.14em;text-align:center;line-height:1.15;padding:2px 0;box-shadow:0 3px 10px rgba(0,0,0,.5);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.free .fx{flex:1 1 300px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:18px 22px;min-width:0}
+.free .fx b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:2rem;letter-spacing:.04em;color:#fff;line-height:1.05}.free .fx b i{font-style:normal;color:#ff4d52}
+.free .fx span{display:block;color:#cfc9c0;font-size:.95rem}
+.free a.fb{align-self:flex-start;background:#e0262b;color:#fff;font-weight:700;font-size:1.1rem;padding:14px 30px;text-decoration:none;text-align:center;letter-spacing:.04em}.free a.fb:hover{background:#ff3b41}
+@media(max-width:560px){.free .fi{flex:0 0 100%;min-height:190px}.free a.fb{align-self:stretch}}
 .deals{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .deal{border:1px solid var(--border);background:var(--panel);padding:12px 18px}
 .deal b{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--gold);font-weight:400;letter-spacing:.04em}
@@ -252,7 +256,7 @@ try{var _g=new URLSearchParams(location.search).get('g');if(_g)window.track('fro
 <main id="top">
 <section class="hero"><div class="wrap">
   <h1>Guitar &amp; bass models<br>for <em>CNC luthiers</em></h1>
-  <div class="free" id="freeMikro"><div class="ft"><b>Free download: Mikro</b><span>A free sample model, so you can see how a shop job looks. The paid models are more complete: F3D + STEP + STL, separate parts ready for CAM.</span></div><a class="fb" href="https://www.mediafire.com/file/7od2yrb88o739ym/MIKRO_v30.rar/file" target="_blank" rel="noopener" onclick="window.track&&window.track('free/mikro','Free download: Mikro')">Download Mikro free</a></div>
+  <div class="free" id="freeMikro"><a class="fi" href="https://www.mediafire.com/file/7od2yrb88o739ym/MIKRO_v30.rar/file" target="_blank" rel="noopener" aria-label="Download Mikro free" onclick="window.track&&window.track('free/mikro','Free download: Mikro')"><img src="images/mikro/free_banner.jpg" alt="Ibanez Mikro guitar built from the free model" width="600" height="400" loading="eager"><div class="rb">FREE</div></a><div class="fx"><b><i>FREE</i> download: Mikro</b><span>A free sample model, so you can see how a shop job looks. The paid models are more complete: F3D + STEP + STL, separate parts ready for CAM.</span><a class="fb" href="https://www.mediafire.com/file/7od2yrb88o739ym/MIKRO_v30.rar/file" target="_blank" rel="noopener" onclick="window.track&&window.track('free/mikro','Free download: Mikro')">Download Mikro FREE</a></div></div>
   <p>Fusion 360, STEP and STL files, ready for your toolpaths. Pay with PayPal and download right after checkout.</p>
   <div class="deals" id="deals">
     <div class="deal"><b>2 for USD 100</b><span>Any two models</span></div>
