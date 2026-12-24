@@ -337,10 +337,11 @@
                        "caballera":  "images/bc-rich-bitch/caballera.jpg",
                        "iso":  "images/bc-rich-bitch/iso.jpg",
                        "persp_b":  "images/bc-rich-bitch/persp_b.jpg",
+                       "joint_back":  "images/bc-rich-bitch/joint_back.jpg",
                        "real1":  "images/bc-rich-bitch/real1.jpg"
                    },
         "main":  "front",
-        "desc":  "BC RICH BITCH is a complete guitar CAD model developed with reference to neck tru. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "desc":  "BC RICH BITCH is a complete guitar CAD model developed with reference to neck tru. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Also included: an updated version of the design, delivered as its own Fusion 360 file plus STEP + STL. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
         "tags":  [
                      "BC RICH BITCH",
                      "B.C. Rich",
