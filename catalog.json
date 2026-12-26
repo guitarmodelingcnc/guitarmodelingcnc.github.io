@@ -2025,7 +2025,7 @@
         "slug":  "gibson-v-1958",
         "name":  "Gibsón V 1958",
         "cat":  "guitars",
-        "price":  60,
+        "price":  70,
         "formats":  [
                         "f3d",
                         "step",
@@ -2147,7 +2147,7 @@
         "slug":  "hetfield-explorer-headstock",
         "name":  "Gibsón Hetfield Explorer Headstock",
         "cat":  "guitars",
-        "price":  60,
+        "price":  70,
         "formats":  [
                         "f3d",
                         "step",
@@ -9370,5 +9370,52 @@
             "lutherie"
         ],
         "brand": "Suhr"
+    },
+    {
+        "id": "GIBSON_MODERNE",
+        "slug": "gibson-moderne",
+        "name": "Gibsón Moderne",
+        "cat": "guitars",
+        "price": 70,
+        "formats": [
+            "f3d",
+            "step",
+            "stl"
+        ],
+        "images": {
+            "wood_front": "images/gibson-moderne/wood_front.jpg",
+            "wood_back": "images/gibson-moderne/wood_back.jpg",
+            "wood_caballera": "images/gibson-moderne/wood_caballera.jpg",
+            "iso": "images/gibson-moderne/iso.jpg",
+            "persp_b": "images/gibson-moderne/persp_b.jpg",
+            "detail_body": "images/gibson-moderne/detail_body.jpg",
+            "detail_pickups": "images/gibson-moderne/detail_pickups.jpg",
+            "detail_heel": "images/gibson-moderne/detail_heel.jpg",
+            "detail_headstock": "images/gibson-moderne/detail_headstock.jpg",
+            "detail_headstock_back": "images/gibson-moderne/detail_headstock_back.jpg",
+            "detail_back_cover": "images/gibson-moderne/detail_back_cover.jpg"
+        },
+        "main": "wood_front",
+        "desc": "Gibson Moderne is a complete guitar CAD model (body, set neck, fretboard, 3-ply pickguard, control cavity cover and truss rod cover) developed with reference to the Gibson Moderne. It has a 24.75\" (628.65 mm) scale, a 38 mm thick body, a set neck joint and routes for two humbuckers. The package includes a Fusion 360 file (direct modeling, no history) plus STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Bridge, tailpiece, switch and jack holes use approximate standard diameters. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "tags": [
+            "Gibson Moderne",
+            "Moderne",
+            "Gibson",
+            "set neck",
+            "24.75 inch scale",
+            "electric guitar",
+            "complete guitar",
+            "guitar CAD",
+            "CAD",
+            "CNC",
+            "CAM",
+            "Fusion 360",
+            "F3D",
+            "STEP",
+            "STL",
+            "3D model",
+            "lutherie"
+        ],
+        "brand": "Gibson"
     }
 ]
