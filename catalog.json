@@ -1864,6 +1864,7 @@
     {
         "id":  "FENDER_TALON",
         "slug":  "fender-talon",
+        "story":  ["The Fender that came out of Japan to take on the superstrats", "In 1989 the American and Japanese branches of Fender created Heartfield, a brand built in Japan. Its most metal guitar was the Talon: a superstrat with a double-locking tremolo, jumbo frets and a thin neck, reportedly made in the same factory as the Ibañes JEM.", "Vinnie Moore, Jeff Pilson of Dokken and Russ Parrish, whom many people know today as Satchel from Steel Panther, appeared as endorsers in 1991. And although he was never an official endorser, a young Buckethead played one too.", "But the timing couldn't have been worse. Prices were high, grunge was arriving and superstrats were going out of fashion. Heartfield closed in 1993, and today the Talon is a cult guitar that many players have never even heard of."],
         "name":  "Fenderson TALON",
         "cat":  "guitars",
         "price":  60,
@@ -5628,6 +5629,7 @@
     {
         "id":  "NUNO_N4_ESTA_LOCAL",
         "slug":  "nuno-n4-esta-local",
+        "story":  ["The first one ever sold turned up used for 450 dollars", "In 1990 Nuno Bettencourt of Extreme designed his signature guitar with Seattle luthier Stephen Davies. No flashy paint: natural wood with an oil finish, a three-way switch and a single volume knob. The big secret was in the neck joint, the \"Extended Cutaway\" patented by Davies, a curved joint with five bolts that leaves the last frets completely free.", "The first run was only 20 guitars, numbered 901 to 920. More than 30 years later a player bought a worn-out one from the used section of Guitar Center for 450 dollars, without seeing it in person. It was number 901, the very first. Nuno himself ended up getting it, in exchange for money and a new custom guitar.", "The model stayed with Washburrón for 35 years, until Nuno launched his own brand in 2025 and took the N4 with him."],
         "name":  "Washburrón NUNO N4 ESTA LOCAL",
         "cat":  "guitars",
         "price":  60,
