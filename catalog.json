@@ -323,6 +323,7 @@
     {
         "id":  "BC_RICH_BITCH",
         "slug":  "bc-rich-bitch",
+        "story":  ["The guitar with tuners at both ends", "In the 70s, luthier Neal Moser was working with Bici Richi when he came up with a wild idea: a 10-string guitar that wouldn't be heavy at the headstock like a 12-string. His solution? Put six tuners in the usual place and the other four at the opposite end, right in a notch cut into the tail of the body.", "That notch wasn't just decoration: it was there so you could reach the extra tuners. And it ended up giving the guitar one of the most recognizable silhouettes in rock.", "Joe Perry of Aerosmith and Lita Ford both played one, and many players simply left the extra strings off. The shape was enough. This model is the 6-string version."],
         "name":  "Bici Richi BITCH",
         "cat":  "guitars",
         "price":  60,
@@ -1943,6 +1944,7 @@
     {
         "id":  "Gibson__59_Les_Paul",
         "slug":  "gibson-59-les-paul",
+        "story":  ["The guitar that had to be discontinued to become a legend", "In 1958 Gibsón gave the Les Paul a sunburst finish, hoping to revive a model that wasn't selling well. It didn't work. Gibsón made about 1,700 Les Paul Standards between 1958 and 1960, and then replaced the design with the thinner, double-cutaway body we now call the SG.", "Then came 1966. Eric Clapton recorded the \"Beano\" album with John Mayall's Bluesbreakers, playing a sunburst Les Paul into a loud Marshall, and suddenly everybody wanted that sound. His guitar was stolen that same summer and has never been recovered.", "Today the '59 is the one collectors pay the most for. There's even an old joke about it: Gibsón made 1,500 Bursts, and only 2,000 of them survive."],
         "name":  "Gibsón 59 Les Paul",
         "cat":  "guitars",
         "price":  60,
@@ -2023,6 +2025,7 @@
     {
         "id":  "Gibson_V_1958",
         "slug":  "gibson-v-1958",
+        "story":  ["The guitar that was too modern for its time", "In the late 1950s Gibsón wanted to shake off its traditional image. Its president, Ted McCarty, answered with a family of space-age guitars, and the boldest one was shaped like an arrow: the Flying V.", "The shops didn't know what to do with it. According to Gibsón's shipping records, 81 left the factory in 1958 and only 17 in 1959, and then production stopped. But a few players understood it right away: Albert King and Lonnie Mack made it their own, and the guitar nobody wanted became one of the most famous shapes in rock and blues. The korina originals are now among the most sought-after electric guitars in the world."],
         "name":  "Gibsón V 1958",
         "cat":  "guitars",
         "price":  70,
@@ -2553,6 +2556,7 @@
     {
         "id":  "Ibanez_Iceman_24.75",
         "slug":  "ibanez-iceman-24-75",
+        "story":  ["The guitar that proved Japan could do more than copies", "In the early 70s, Japanese factories were famous for making very good copies of American guitars. Maybe too good: Gibsón was not amused. So the company behind Ibañes sat down with its partners at Greco and the FujiGen factory to create something nobody could call a copy.", "The result came out in 1975. In Japan it was also sold as the Mirage, but the rest of the world knows it as the Iceman, with its hooked lower cutaway and that little point at the end of the body.", "Then KISS came along. Paul Stanley got his own signature version, the PS10, which appeared in the 1978 catalog. From then on, the Iceman belonged on a stage full of fire."],
         "name":  "Ibañes Iceman 24.75",
         "cat":  "guitars",
         "price":  60,
@@ -3335,6 +3339,7 @@
     {
         "id":  "JACKSON_RHOADS_6",
         "slug":  "jackson-rhoads-6",
+        "story":  ["The guitar that put a new name on the headstock", "Two days before Christmas 1980, Randy Rhoads walked into Grover Jackson's shop in San Dimas, California. He was Ozzy Osbourne's guitarist and he wanted something nobody else had: a V, but asymmetrical and sharp.", "The first one was white with black pinstripes, with a neck-through body. Randy called it \"the Concorde\". It was so radical that Grover didn't want to put the Charvel name on it, so he used his own. According to the company's history, that's how the Yackson brand was born.", "Randy then asked for a second version, with an even longer and sharper upper wing, so nobody would confuse it with a Flying V. That's the shape we all know today. Sadly he had very little time to enjoy it: he died in March 1982, at only 25."],
         "name":  "Yackson Rhoads 6",
         "cat":  "guitars",
         "price":  60,
@@ -3587,6 +3592,7 @@
     {
         "id":  "jazzmaster",
         "slug":  "jazzmaster",
+        "story":  ["Designed for jazz, rejected by jazz, adopted by everybody else", "In 1958 Leo Fender had already changed the world with the Telecaster and the Stratocaster, and he wanted to win over the jazz players. So his company built its most luxurious guitar yet, with wide, mellow pickups and a body with a new \"offset waist\", designed to feel comfortable when playing sitting down. They even patented the shape.", "Jazz players mostly ignored it. But in the early 60s, surf bands fell in love with it. When the wave passed, it slowly faded away, and around 1980 it disappeared from the catalog.", "Since few people wanted them, used Jazzmasters were cheap. A new generation of alternative musicians, with Sonic Youth and Dinosaur Jr. leading the way, picked them up and turned them into an icon of noise. Not exactly what Leo had in mind!"],
         "name":  "Fenderson Jazzmaster",
         "cat":  "guitars",
         "price":  60,
@@ -3756,6 +3762,7 @@
     {
         "id":  "JEM_777_LNG",
         "slug":  "jem-777-lng",
+        "story":  ["The guitar with a handle, so nobody would dare to copy it", "When Ibañes built a guitar with Steve Vai, he knew the company would want to use his ideas on other models. So he asked for something nobody would have the nerve to steal: a handle carved right through the body. That's how the famous \"monkey grip\" was born. Vai himself admits it has no real function.", "The JEM 777 was introduced in June 1987 at the NAMM show in Chicago, in colors you could see from the last row: Loch Ness Green, Desert Sun Yellow and Shocking Pink. The Loch Ness Green version, the one modeled here, was a limited edition of only 777 guitars, signed and numbered by Vai."],
         "name":  "Ibañes JEM 777 LNG",
         "cat":  "guitars",
         "price":  60,
@@ -7698,6 +7705,7 @@
     {
         "id":  "UNIVERSE_7_OLD_SCHOOL",
         "slug":  "universe-7-old-school",
+        "story":  ["The 7-string that was almost dead when metal discovered it", "In 1990 Steve Vai and Ibañes took the JEM idea one step further and added a string. The Universe is widely described as the first mass-produced solid-body 7-string guitar, and Vai used it on his album Passion and Warfare.", "The problem was that very few people knew what to do with that extra low string. Sales dropped, and by the mid 90s the line was on its way out.", "Then, in 1994, a band from Bakersfield called Korn released its first album. Munky had bought a Universe because of Vai, but he and Head used the seventh string for something completely different: huge, dark riffs. Suddenly everybody wanted a 7-string."],
         "name":  "Ibañes Universe 7 OLD School",
         "cat":  "guitars",
         "price":  60,
@@ -8303,6 +8311,7 @@
     {
         "id":  "WARLOCK",
         "slug":  "warlock",
+        "story":  ["Its own designer thought it was the ugliest guitar he had ever drawn", "Bernie Rico came from a family workshop that built acoustic guitars. In 1969 he sat down at a drafting table with straight-edges and French curves and drew something completely different: all points, no mercy. He later admitted that at first he thought it was the ugliest guitar he had ever designed.", "So it stayed on paper for years, until a local guitarist, Spencer Sercombe of Shark Island, talked him into building it. The Warlock came out in the early 80s, exactly when heavy metal was looking for guitars that looked as loud as they sounded. Lita Ford, Mötley Crüe's Mick Mars and Paul Stanley all played one."],
         "name":  "Bici Richi Warlock",
         "cat":  "guitars",
         "price":  60,
@@ -8585,6 +8594,7 @@
     {
         "id":  "Washburn_Dime_SCROSS",
         "slug":  "washburn-dime-scross",
+        "story":  ["The signature guitar Dimebag had to take to another company", "Dimebag Darrell and the Dean ML were inseparable. He played that shape long before Pantera was famous. But by the mid 90s Dean was no longer making the guitars he wanted, and one of the biggest guitarists in metal needed a new home for his signature model.", "That home was Washburrón. In 1995 they released the Dime 3, clearly inspired by the ML, and the partnership lasted for about a decade.", "The Southern Cross is one of the rarest from those years: a limited run of only 100 guitars in 2002, recognizable by the big cross inlaid on the body. In 2004 Dimebag went back to Dean, just before we lost him that December."],
         "name":  "Washburrón Dime Scross",
         "cat":  "guitars",
         "price":  60,
@@ -9374,6 +9384,7 @@
     {
         "id": "GIBSON_MODERNE",
         "slug": "gibson-moderne",
+        "story":  ["The guitar nobody can prove ever existed", "In 1957 Gibsón's president, Ted McCarty, filed design patents for three futuristic guitars. Two of them became legends: the Flying V and the Explorer. The third one, later known as the Moderne, never made it to the stores.", "And that's where the mystery begins. McCarty said a few prototypes were made. Other Gibsón employees said there were none. Collectors have been looking for one for decades, and no original has ever been authenticated, so it's often called the holy grail of vintage guitars. Gibsón finally put the Moderne into production in 1982, 25 years after it was designed."],
         "name": "Gibsón Moderne",
         "cat": "guitars",
         "price": 70,
@@ -9421,6 +9432,7 @@
     {
         "id": "GIBSON_FUTURA",
         "slug": "gibson-futura",
+        "story":  ["The prototype that became the Explorer", "Before the Explorer there was the Futura. Gibsón showed it at the NAMM show in Chicago in July 1957, with a longer, sharper body and a headstock split into a V.", "Only a handful of prototypes were made, the first ones in mahogany, and it never went on sale. The design was refined, and in 1958 it became the Explorer."],
         "name": "Gibsón Futura",
         "cat": "guitars",
         "price": 70,
