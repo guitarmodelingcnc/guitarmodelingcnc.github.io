@@ -9481,5 +9481,56 @@
             "lutherie"
         ],
         "brand": "Gibson"
+    },
+    {
+        "id": "GIBSON_SG",
+        "slug": "gibson-sg",
+        "story":  ["The guitar that was born as a Les Paul", "At the end of 1960 Gibsón gave its struggling Les Paul a completely new body: thin, light, with beveled edges and two pointed horns. It didn't have a new name yet. The first ones were sold as Les Pauls.", "Les Paul himself never warmed to the design. His endorsement deal ended in the early sixties, his name came off the guitar, and it became the SG, usually explained as simply \"Solid Guitar\".", "Then the players arrived. Eric Clapton used a 1964 SG, painted in psychedelic colors by the art collective The Fool, on Cream's \"Disraeli Gears\". Tony Iommi picked up his SG when the pickup in his Strat failed during the first Black Sabbath sessions, and he helped invent heavy metal with it. And Angus Young made those horns part of AC/DC's silhouette."],
+        "name": "Gibsón SG",
+        "cat": "guitars",
+        "price": 60,
+        "formats": [
+            "f3d",
+            "step",
+            "stl"
+        ],
+        "images": {
+            "wood_front": "images/gibson-sg/wood_front.jpg",
+            "wood_back": "images/gibson-sg/wood_back.jpg",
+            "wood_caballera": "images/gibson-sg/wood_caballera.jpg",
+            "iso": "images/gibson-sg/iso.jpg",
+            "persp_b": "images/gibson-sg/persp_b.jpg",
+            "detail_body": "images/gibson-sg/detail_body.jpg",
+            "detail_pickups": "images/gibson-sg/detail_pickups.jpg",
+            "detail_heel": "images/gibson-sg/detail_heel.jpg",
+            "detail_headstock": "images/gibson-sg/detail_headstock.jpg",
+            "detail_headstock_back": "images/gibson-sg/detail_headstock_back.jpg",
+            "detail_back_cover": "images/gibson-sg/detail_back_cover.jpg"
+        },
+        "main": "wood_front",
+        "desc": "Gibson SG is a complete guitar CAD model (body, set neck, bound fretboard with trapezoid inlays, nut, headstock veneer, truss rod and control cavity cover) developed with reference to an SG blueprint and a 1959-style Les Paul neck. It has the double-cutaway beveled body, 35 mm thick, a 22-fret neck with a scale of about 24.56\" (624 mm), a set neck joint and routes for two humbuckers. The package includes a Fusion 360 file (body, heel and routes with parametric design history) plus STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Pickguard, screws and strap buttons are not modeled, and the bevel depth, wire channels and hardware hole diameters are approximate. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "tags": [
+            "Gibson SG",
+            "SG",
+            "SG Standard",
+            "Gibson",
+            "Les Paul SG",
+            "double cutaway",
+            "set neck",
+            "22 frets",
+            "electric guitar",
+            "complete guitar",
+            "guitar CAD",
+            "CAD",
+            "CNC",
+            "CAM",
+            "Fusion 360",
+            "F3D",
+            "STEP",
+            "STL",
+            "3D model",
+            "lutherie"
+        ],
+        "brand": "Gibson"
     }
 ]
