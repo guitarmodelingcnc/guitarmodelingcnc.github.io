@@ -9590,5 +9590,103 @@
             "lutherie"
         ],
         "brand": "Peavey"
+    },
+    {
+        "id": "PARAMETRIC_NECK_6_STRINGS",
+        "slug": "parametric-neck-6-strings",
+        "name": "Parametric Neck 6 Strings",
+        "cat": "necks",
+        "price": 300,
+        "formats": [
+            "f3d"
+        ],
+        "images": {
+            "headstocks": "images/parametric-neck-6-strings/headstocks.jpg",
+            "wood_caballera": "images/parametric-neck-6-strings/wood_caballera.jpg",
+            "wood_back": "images/parametric-neck-6-strings/wood_back.jpg",
+            "scales": "images/parametric-neck-6-strings/scales.jpg",
+            "thickness": "images/parametric-neck-6-strings/thickness.jpg",
+            "detail_headstock": "images/parametric-neck-6-strings/detail_headstock.jpg",
+            "detail_headstock_back": "images/parametric-neck-6-strings/detail_headstock_back.jpg",
+            "detail_heel": "images/parametric-neck-6-strings/detail_heel.jpg",
+            "truss_rod": "images/parametric-neck-6-strings/truss_rod.jpg",
+            "parameters": "images/parametric-neck-6-strings/parameters.jpg"
+        },
+        "main": "headstocks",
+        "desc": "Parametric Neck 6 Strings is a bolt-on guitar neck delivered as a native Fusion 360 file with full history and named user parameters. One file holds six headstock shapes in the style of Ibanez, Ibanez reversed, Jackson, Jackson reversed, ESP and ESP curved, each already joined to the neck as a single solid. Change the numbers in the Parameters dialog and the neck, fretboard, fret slots and headstock rebuild: scale length from 24\" to 28\", multiscale, nut and heel width, total thickness at frets 1 and 12, fretboard thickness, compound radius, 22 or 24 frets, fret slot size and a truss rod channel with wrench access. Package: Fusion 360 (.f3d) only; you can export STEP or STL from Fusion after setting your sizes. Inlays, fret wire and hardware are not modeled. At the default 17 mm thickness about 2 mm of wood is left under the 9 mm deep truss rod channel, so set the channel for your own rod and use a thicker neck if needed. Tuner holes stretch slightly when the nut width changes. Always verify neck pocket, scale layout, truss rod and hardware dimensions against the components used before cutting.",
+        "tags": [
+            "parametric neck",
+            "6 string neck",
+            "guitar neck",
+            "bolt-on neck",
+            "Ibanez",
+            "Jackson",
+            "ESP",
+            "reversed headstock",
+            "multiscale",
+            "fanned frets",
+            "24 frets",
+            "truss rod channel",
+            "full history",
+            "editable parameters",
+            "CAD",
+            "CNC",
+            "CAM",
+            "Fusion 360",
+            "F3D",
+            "3D model",
+            "lutherie"
+        ],
+        "brand": "Parametric neck",
+        "video": "videos/parametric-neck-6-strings.mp4"
+    },
+    {
+        "id": "PARAMETRIC_NECK_7_STRINGS",
+        "slug": "parametric-neck-7-strings",
+        "name": "Parametric Neck 7 Strings",
+        "cat": "necks",
+        "price": 300,
+        "formats": [
+            "f3d"
+        ],
+        "images": {
+            "headstocks": "images/parametric-neck-7-strings/headstocks.jpg",
+            "wood_caballera": "images/parametric-neck-7-strings/wood_caballera.jpg",
+            "wood_back": "images/parametric-neck-7-strings/wood_back.jpg",
+            "scales": "images/parametric-neck-7-strings/scales.jpg",
+            "thickness": "images/parametric-neck-7-strings/thickness.jpg",
+            "detail_headstock": "images/parametric-neck-7-strings/detail_headstock.jpg",
+            "detail_headstock_back": "images/parametric-neck-7-strings/detail_headstock_back.jpg",
+            "detail_heel": "images/parametric-neck-7-strings/detail_heel.jpg",
+            "truss_rod": "images/parametric-neck-7-strings/truss_rod.jpg",
+            "parameters": "images/parametric-neck-7-strings/parameters.jpg"
+        },
+        "main": "headstocks",
+        "desc": "Parametric Neck 7 Strings is a bolt-on guitar neck delivered as a native Fusion 360 file with full history and named user parameters. One file holds five headstock shapes in the style of Ibanez, Ibanez reversed, Jackson, Jackson reversed and ESP, each already joined to the neck as a single solid. Change the numbers in the Parameters dialog and the neck, fretboard, fret slots and headstock rebuild: scale length from 24\" to 28\", multiscale, nut and heel width, total thickness at frets 1 and 12, fretboard thickness, compound radius, 22 or 24 frets, fret slot size and a truss rod channel with wrench access. Package: Fusion 360 (.f3d) only; you can export STEP or STL from Fusion after setting your sizes. Inlays, fret wire and hardware are not modeled. At the default 17 mm thickness about 2 mm of wood is left under the 9 mm deep truss rod channel, so set the channel for your own rod and use a thicker neck if needed. Tuner holes stretch slightly when the nut width changes. Always verify neck pocket, scale layout, truss rod and hardware dimensions against the components used before cutting.",
+        "tags": [
+            "parametric neck",
+            "7 string neck",
+            "guitar neck",
+            "bolt-on neck",
+            "Ibanez",
+            "Jackson",
+            "ESP",
+            "reversed headstock",
+            "multiscale",
+            "fanned frets",
+            "24 frets",
+            "truss rod channel",
+            "full history",
+            "editable parameters",
+            "CAD",
+            "CNC",
+            "CAM",
+            "Fusion 360",
+            "F3D",
+            "3D model",
+            "lutherie"
+        ],
+        "brand": "Parametric neck",
+        "video": "videos/parametric-neck-7-strings.mp4"
     }
 ]
