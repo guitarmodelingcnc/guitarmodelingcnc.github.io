@@ -5890,7 +5890,12 @@
                        "back":  "images/pia-7-v2/back.jpg",
                        "caballera":  "images/pia-7-v2/caballera.jpg",
                        "iso":  "images/pia-7-v2/iso.jpg",
-                       "persp_b":  "images/pia-7-v2/persp_b.jpg"
+                       "persp_b":  "images/pia-7-v2/persp_b.jpg",
+                       "new_front":  "images/pia-7-v2/new_front.jpg",
+                       "new_back":  "images/pia-7-v2/new_back.jpg",
+                       "new_caballera":  "images/pia-7-v2/new_caballera.jpg",
+                       "joint_new_top":  "images/pia-7-v2/joint_new_top.jpg",
+                       "joint_new_back":  "images/pia-7-v2/joint_new_back.jpg"
                    },
         "main":  "front",
         "desc":  "PIA 7 V2 is a complete guitar CAD model developed with reference to Ibanez — PIA 7. Key identified features include 7-string. The package includes F3D + STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Also included: an updated version of the complete guitar, with a centered 68 mm neck pocket and a matching 7-string neck with standard (non-reversed) headstock, delivered as its own Fusion 360 file (no history) plus STEP + STL. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
