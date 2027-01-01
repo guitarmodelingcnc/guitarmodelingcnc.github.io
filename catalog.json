@@ -9561,10 +9561,14 @@
             "detail_neck_joint": "images/peavey-t-40-bass/detail_neck_joint.jpg",
             "detail_heel": "images/peavey-t-40-bass/detail_heel.jpg",
             "detail_headstock": "images/peavey-t-40-bass/detail_headstock.jpg",
-            "detail_headstock_back": "images/peavey-t-40-bass/detail_headstock_back.jpg"
+            "detail_headstock_back": "images/peavey-t-40-bass/detail_headstock_back.jpg",
+            "lefty_front": "images/peavey-t-40-bass/lefty_front.jpg",
+            "lefty_back": "images/peavey-t-40-bass/lefty_back.jpg",
+            "lefty_truss_rod": "images/peavey-t-40-bass/lefty_truss_rod.jpg",
+            "lefty_truss_access": "images/peavey-t-40-bass/lefty_truss_access.jpg"
         },
         "main": "wood_front",
-        "desc": "Peavey T-40 Bass is a complete 4-string bass CAD model (body, bolt-on neck, fretboard with dot inlays and pickguard) developed with reference to photos of an original late-1970s T-40. It has a 34\" scale, 20 frets, a 43 mm nut, a 12\" (304.8 mm) fretboard radius, a body about 39.8 mm thick, a four-screw neck joint, routes for two pickups and a pickguard with control and mounting holes. The package includes a Fusion 360 file with separate named solid bodies (no parametric design history) plus STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. The truss rod channel, bridge, output jack, nut and hardware are not modeled. The 16 mm neck pocket depth, the neck screw pattern and the tuner, pot and switch hole diameters are assumed values, not measured from an original. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
+        "desc": "Peavey T-40 Bass is a complete 4-string bass CAD model (body, bolt-on neck, fretboard with dot inlays and pickguard) developed with reference to photos of an original late-1970s T-40. It has a 34\" scale, 20 frets, a 43 mm nut, a 12\" (304.8 mm) fretboard radius, a body about 39.8 mm thick, a four-screw neck joint, routes for two pickups and a pickguard with control and mounting holes. The package includes a Fusion 360 file with separate named solid bodies (no parametric design history) plus STEP + STL files for CAD review, CNC/CAM preparation and fabrication planning. Also included: a complete left-handed version (body, neck, headstock and pickguard mirrored) with a channel for a modern 24\" dual-action truss rod, sized for the StewMac Hot Rod Low Profile (1/4\" wide x 3/8\" deep) and adjusted from the headstock. It is delivered as its own Fusion 360 file plus STEP + STL. The right-handed version has no truss rod channel. The bridge, output jack, nut and hardware are not modeled in either version. The 16 mm neck pocket depth, the neck screw pattern and the tuner, pot and switch hole diameters are assumed values, not measured from an original. Always verify neck pocket, scale layout, pickup routes, bridge placement and hardware dimensions against the components used before cutting.",
         "tags": [
             "Peavey T-40",
             "T-40",
@@ -9577,6 +9581,8 @@
             "20 frets",
             "bolt-on neck",
             "pickguard",
+            "left-handed",
+            "truss rod",
             "complete bass",
             "bass CAD",
             "CAD",

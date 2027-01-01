@@ -382,7 +382,7 @@ const viewLabel = v => VIEW_LABEL[v] || (/^real/.test(v) ? 'Real build ' + v.sli
 const CATS = [['all','All'],['guitars','Guitars'],['bodies','Bodies'],['basses','Basses'],['necks','Necks'],['cam','With CAM']];
 const KIND = {guitars:'Full guitar',bodies:'Body',basses:'Bass',necks:'Parametric neck',cam:'With CAM'};
 const FMT_NOTE = {f3d:'Fusion 360',step:'STEP',stl:'STL'};
-const DL_NOTE = {f3d:'Fusion 360 (.f3d)',f3dnh:'Fusion 360, no history (.f3d)',zip:'STEP + STL (.zip)',f3dat:'Arched Top version, Fusion 360 (.f3d)',zipat:'Arched Top version, STEP + STL (.zip)',f3dnb:'New body size version, Fusion 360 (.f3d)',zipnb:'New body size version, STEP + STL (.zip)',f3dup:'Updated version, Fusion 360 (.f3d)',zipup:'Updated version, STEP + STL (.zip)'};
+const DL_NOTE = {f3d:'Fusion 360 (.f3d)',f3dnh:'Fusion 360, no history (.f3d)',zip:'STEP + STL (.zip)',f3dat:'Arched Top version, Fusion 360 (.f3d)',zipat:'Arched Top version, STEP + STL (.zip)',f3dnb:'New body size version, Fusion 360 (.f3d)',zipnb:'New body size version, STEP + STL (.zip)',f3dup:'Updated version, Fusion 360 (.f3d)',zipup:'Updated version, STEP + STL (.zip)',f3dlh:'Left-handed version, Fusion 360 (.f3d)',ziplh:'Left-handed version, STEP + STL (.zip)'};
 const CAM_NOTE = 'Includes toolpaths (CAM) set up in Fusion 360.';
 let ALL = [], PACK = {price:500,models:[]}, byId = {};
 let cat = 'all', q = '', sort = 'name', CUR = [];
