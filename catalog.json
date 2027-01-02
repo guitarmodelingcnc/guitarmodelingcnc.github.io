@@ -9220,6 +9220,12 @@
             "stl"
         ],
         "images": {
+            "real1": "images/esp-horizont-7-strings/real1.jpg",
+            "real2": "images/esp-horizont-7-strings/real2.jpg",
+            "real3": "images/esp-horizont-7-strings/real3.jpg",
+            "real4": "images/esp-horizont-7-strings/real4.jpg",
+            "real5": "images/esp-horizont-7-strings/real5.jpg",
+            "real6": "images/esp-horizont-7-strings/real6.jpg",
             "color_caballera": "images/esp-horizont-7-strings/color_caballera.jpg",
             "color_front": "images/esp-horizont-7-strings/color_front.jpg",
             "color_back": "images/esp-horizont-7-strings/color_back.jpg",
