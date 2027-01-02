@@ -410,11 +410,19 @@ function totals(){
   const total = (pack ? PACK.price : 0) + (rest.length ? priceOf(rest) : 0);
   const dups = pack ? singles.filter(i => PACK.models.includes(i)).length : 0;
   const models = new Set([...(pack ? PACK.models : []), ...singles]).size;
-  const off = coupon && models >= coupon.min ? Math.round(total * coupon.pct) / 100 : 0;
-  return {pack, singles, base, total: total - off, sub: total, off, models, save: base - total, dups};
+  const off = coupon && models >= coupon.min ? couponOff(total, rest) : 0;
+  // Parte del ahorro que es del codigo; el resto (los dos mangos, repetidos del Pack) se muestra aparte.
+  const listOff = off > 0 && coupon.list ? Math.round(rest.filter(i => !NECKS.ids.includes(i)).reduce((a,i) => a + byId[i].price, 0) * coupon.pct) / 100 : 0;
+  return {pack, listOff, singles, base, total: total - off, sub: total, off, models, save: base - total, dups};
 }
 // ---- codigo de descuento (lo valida y lo cobra el servidor) ----
-let coupon = null;  // {code, pct, min}
+let coupon = null;  // {code, pct, min, list}
+// Mismo calculo que couponTotal() en el servidor. list: % sobre precio de lista, sin sumar ofertas, mangos ni Pack.
+function couponOff(total, rest){
+  if (!coupon.list) return Math.round(total * coupon.pct) / 100;
+  const ids = rest.filter(i => !NECKS.ids.includes(i)); if (!ids.length) return 0;
+  return Math.max(0, priceOf(ids) - Math.round(ids.reduce((a,i) => a + byId[i].price, 0) * (100 - coupon.pct)) / 100);
+}
 let couponMsg = '';
 const money = n => 'USD ' + (Number.isInteger(n) ? n.toFixed(0) : n.toFixed(2));
 const save = () => { try { localStorage.setItem('gm_cart', JSON.stringify(cart)); } catch(e){} };
@@ -475,10 +483,12 @@ function drawLines(){
   }).join('') : '<p class="hint" style="padding:24px 0">Your cart is empty.</p>';
   let h = '';
   if (cart.length){
-    if (t.save>0) h += `<div class="row"><span>Subtotal</span><span>${money(t.base)}</span></div><div class="row save"><span>Bundle discount</span><span>- ${money(t.save)}</span></div>`;
-    if (t.off>0) h += `<div class="row save"><span>Code ${esc(coupon.code)} (-${coupon.pct}%)</span><span>- ${money(t.off)}</span></div>`;
+    // Con un codigo de precio de lista no se muestra la oferta: se ve un solo descuento sobre lo que corresponde.
+    if (t.off>0 && coupon.list) h += `<div class="row"><span>Subtotal</span><span>${money(t.base)}</span></div><div class="row save"><span>Code ${esc(coupon.code)} (-${coupon.pct}%)</span><span>- ${money(t.listOff)}</span></div>` + (t.base - t.total - t.listOff > 0 ? `<div class="row save"><span>Bundle discount</span><span>- ${money(t.base - t.total - t.listOff)}</span></div>` : '');
+    else if (t.save>0) h += `<div class="row"><span>Subtotal</span><span>${money(t.base)}</span></div><div class="row save"><span>Bundle discount</span><span>- ${money(t.save)}</span></div>`;
+    if (t.off>0 && !coupon.list) h += `<div class="row save"><span>Code ${esc(coupon.code)} (-${coupon.pct}%)</span><span>- ${money(t.off)}</span></div>`;
     h += coupon
-      ? `<div class="coupon"><span class="hint">${t.off>0 ? '' : `Code ${esc(coupon.code)} needs ${coupon.min} or more models in the cart. `}<button type="button" class="linkb" id="cpRm">Remove code</button></span></div>`
+      ? `<div class="coupon"><span class="hint">${t.off>0 ? (coupon.list ? 'Applied to list prices. Not combined with bundle offers; parametric necks and the Pack are excluded. ' : '') : coupon.list ? `Code ${esc(coupon.code)} does not lower the price of this cart. ` : `Code ${esc(coupon.code)} needs ${coupon.min} or more models in the cart. `}<button type="button" class="linkb" id="cpRm">Remove code</button></span></div>`
       : `<div class="coupon"><input type="text" id="cpIn" placeholder="Discount code" autocomplete="off" spellcheck="false" maxlength="32"><button type="button" id="cpGo">Apply</button></div>`;
     if (couponMsg) h += `<p class="err" id="cpMsg">${esc(couponMsg)}</p>`;
     h += `<div class="row tot"><span>Total</span><span>${money(t.total)}</span></div><div id="paypal-btn"></div><div id="payMsg"></div>`;
@@ -490,11 +500,12 @@ function drawLines(){
   if (cart.length) mountPayPal();
 }
 const COUPON_ERR = {coupon_invalid:'That code is not valid.', coupon_used:'That code was already used.',
-  coupon_expired:'That code has expired.', coupon_min_models:'This code needs 2 or more models in the cart.'};
+  coupon_expired:'That code has expired.', coupon_min_models:'This code needs 2 or more models in the cart.',
+  coupon_not_eligible:'This code does not apply to parametric necks or the Pack.', coupon_offer_better:'The bundle offer in your cart is already the better price, so the code was not applied.'};
 async function applyCoupon(){
   const code = ($('cpIn').value || '').trim().toUpperCase(); if (!code) return;
   $('cpGo').disabled = true;
-  try { const r = await api('/coupon', {code, items: cart}); coupon = {code: r.code, pct: r.pct, min: r.min_models}; couponMsg = ''; track('coupon/ok','Discount code applied'); }
+  try { const r = await api('/coupon', {code, items: cart}); coupon = {code: r.code, pct: r.pct, min: r.min_models, list: !!r.list_price}; couponMsg = ''; track('coupon/ok','Discount code applied'); }
   catch(e){ couponMsg = COUPON_ERR[e.message] || ('Could not check the code (' + e.message + ').'); }
   drawLines();
 }
